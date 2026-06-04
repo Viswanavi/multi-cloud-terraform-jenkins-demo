@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-repo/multi-cloud-terraform-demo'
+            }
+        }
+
+        stage('Init') {
+            steps {
+                sh 'cd terraform && terraform init'
+            }
+        }
+
+        stage('Validate') {
+            steps {
+                sh 'cd terraform && terraform validate'
+            }
+        }
+
+        stage('Plan') {
+            steps {
+                sh 'cd terraform && terraform plan'
+            }
+        }
+
+        stage('Approval') {
+            steps {
+                input 'Approve Deployment?'
+            }
+        }
+
+        stage('Apply') {
+            steps {
+                sh 'cd terraform && terraform apply -auto-approve'
+            }
+        }
+    }
+}

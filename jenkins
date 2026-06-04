@@ -5,7 +5,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/your-repo/multi-cloud-terraform-demo'
+                git 'https://github.com/Viswanavi/multi-cloud-terraform-jenkins-demo.git'
             }
         }
 
